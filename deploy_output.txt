@@ -1,0 +1,24 @@
+﻿[dotenv@17.2.4] injecting env (17) from .env -- tip: ≡ƒöæ add access controls to secrets: https://dotenvx.com/ops
+[dotenv@17.2.4] injecting env (0) from .env -- tip: ≡ƒöæ add access controls to secrets: https://dotenvx.com/ops
+
+≡ƒÜÇ Deploying VotingV2 contract...
+   Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+   Γ£à VotingV2 deployed to: 0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0
+   ≡ƒôä Contract data saved to public/contract/VotingV2.json
+
+≡ƒôè Setting up demo data...
+   Γ£à Demo election created
+   Γ£à Candidate added: Aarav Sharma (Progressive Alliance)
+   Γ£à Candidate added: Priya Patel (Future Forward)
+   Γ£à Candidate added: Rahul Verma (Student Welfare Party)
+   Γ£à Election set to Voting phase
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ   Γ£à Deployment Complete!                            Γòæ
+Γòæ   ≡ƒôì Contract: 0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0  Γòæ
+Γòæ   ≡ƒæñ Admin: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266  Γòæ
+Γòæ   ≡ƒù│∩╕Å  1 election + 3 candidates created             Γòæ
+Γòæ                                                      Γòæ
+Γòæ   Run 'node server.js' to launch the app.            Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+    

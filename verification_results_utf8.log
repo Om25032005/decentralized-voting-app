@@ -1,0 +1,37 @@
+﻿≡ƒÜÇ Starting System Verification...
+
+≡ƒô¥ [Test] Voter Registration...
+Registration Response: {
+  error: 'Validation failed',
+  details: [ { field: 'name', message: 'Name contains invalid characters' } ]
+}
+node : Γ¥î 
+Registration Failed: 
+Validation failed
+At line:1 char:1
++ node scripts/verify
+_system.js > verifica
+tion_results.log 
+2>&1; Get-Co ...
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (Γ¥î Reg   
+ istratio...lidat    
+ion failed:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+
+≡ƒ¢í∩╕Å [Test] Duplicate Face Detection...
+Duplicate Registration Response: { error: 'Wallet address already registered' }
+Γ£à Anti-Fraud system blocked duplicate face!
+
+≡ƒöÆ [Test] Blockchain Architecture Verification...
+Contract Address: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Γ£à Blockchain Privacy Audit: 'name' and 'visibleId' are NOT returned by contract.

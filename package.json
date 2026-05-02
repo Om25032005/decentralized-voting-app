@@ -1,0 +1,38 @@
+{
+  "name": "decentralized-voting",
+  "version": "1.0.0",
+  "description": "Decentralized Voting System with Blockchain, Face Recognition & Messaging",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "compile": "npx hardhat compile",
+    "deploy": "npx hardhat run scripts/deploy.js --network localhost",
+    "node": "npx hardhat node",
+    "dev": "node server.js",
+    "setup": "npm run compile && npm run deploy"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.4",
+    "ethers": "^6.9.0",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.2.1",
+    "express-validator": "^7.3.1",
+    "firebase-admin": "^13.6.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "nodemailer": "^8.0.1",
+    "socket.io": "^4.7.2",
+    "twilio": "^5.12.1",
+    "uuid": "^9.0.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.4"
+  }
+}

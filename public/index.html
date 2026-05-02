@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Decentralized Voting System powered by Blockchain with Face Recognition and Real-time Messaging">
+  <title>D-Vote | Decentralized Voting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand" onclick="navigateTo('home')">
+      <div class="brand-icon">
+        <i class="fas fa-cube"></i>
+      </div>
+      <span class="brand-text">D-Vote</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-page="home">
+        <i class="fas fa-home"></i> Home
+      </a>
+      <a href="#elections" class="nav-link" data-page="elections">
+        <i class="fas fa-poll"></i> Elections
+      </a>
+      <a href="#results" class="nav-link" data-page="results">
+        <i class="fas fa-chart-bar"></i> Results
+      </a>
+      <a href="#messaging" class="nav-link" data-page="messaging">
+        <i class="fas fa-comments"></i> Chat
+      </a>
+      <a href="#dashboard" class="nav-link" data-page="dashboard">
+        <i class="fas fa-id-card"></i> My Dashboard
+      </a>
+      <a href="#admin" class="nav-link" data-page="admin">
+        <i class="fas fa-shield-alt"></i> Admin
+      </a>
+    </div>
+    <div class="nav-actions">
+      <div class="wallet-status" id="walletStatus" onclick="connectWallet()">
+        <div class="wallet-dot"></div>
+        <span>Connect Wallet</span>
+      </div>
+      <div class="user-badge" id="userBadge" style="display:none;">
+        <i class="fas fa-user-check"></i>
+        <span id="userName">Guest</span>
+      </div>
+      <button class="btn btn-sm btn-secondary" id="logoutBtn" onclick="App.logout()"
+        style="display:none; padding: 8px 12px;">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+      <button class="nav-toggle" id="navToggle" onclick="toggleNav()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Pages will be rendered here -->
+  </main>
+
+  <!-- Face Recognition Modal -->
+  <div class="modal-overlay" id="faceModal" style="display:none;">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h2 id="faceModalTitle">Face Verification</h2>
+        <button class="modal-close" onclick="closeFaceModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="camera-container">
+          <video id="videoFeed" autoplay muted playsinline></video>
+          <canvas id="faceCanvas" style="display:none;"></canvas>
+          <div class="camera-overlay">
+            <div class="face-guide"></div>
+          </div>
+          <div class="camera-status" id="cameraStatus">
+            <i class="fas fa-spinner fa-spin"></i> Initializing camera...
+          </div>
+        </div>
+        <div class="face-actions">
+          <button class="btn btn-primary btn-glow" id="captureBtn" onclick="captureFace()" disabled>
+            <i class="fas fa-camera"></i> Capture Face
+          </button>
+          <p class="face-hint" id="faceHint">Position your face within the guide</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wallet Connection Modal -->
+  <div class="modal-overlay" id="walletModal" style="display:none;">
+    <div class="modal glass-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2>Connect Wallet</h2>
+        <button class="modal-close" onclick="closeWalletModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 2rem 2rem;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" id="regName" placeholder="Enter your full name">
+        </div>
+
+        <!-- Verification Method Chooser -->
+        <div class="form-group" id="verifyMethodChooser">
+          <label>Identity Verification</label>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <button class="btn btn-secondary btn-sm" id="chooseEmailBtn" onclick="App.chooseVerifyMethod('email')"
+              style="flex:1; padding: 12px;">
+              <i class="fas fa-envelope"></i> Verify via Email
+            </button>
+            <button class="btn btn-secondary btn-sm" id="choosePhoneBtn" onclick="App.chooseVerifyMethod('phone')"
+              style="flex:1; padding: 12px;">
+              <i class="fas fa-mobile-alt"></i> Verify via Phone
+            </button>
+          </div>
+          <small style="color: var(--text-muted); font-size: 0.75rem;">Choose how you'd like to verify your
+            identity.</small>
+        </div>
+
+        <!-- Email Verification Block (hidden by default) -->
+        <div id="emailVerifyBlock" style="display: none;">
+          <div class="form-group">
+            <label><i class="fas fa-envelope" style="color: var(--primary);"></i> Email Verification</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="email" class="form-control" id="regEmail" placeholder="voter@example.com">
+              <button class="btn btn-secondary btn-sm" id="sendEmailOtpBtn" onclick="App.sendEmailOTP()"
+                style="white-space: nowrap;">
+                <i class="fas fa-paper-plane"></i> Send OTP
+              </button>
+            </div>
+          </div>
+          <div class="form-group" id="emailOtpGroup" style="display: none;">
+            <label>Enter 6-digit Code</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" class="form-control" id="regEmailOtp" placeholder="6-digit code" maxlength="6">
+              <button class="btn btn-primary btn-sm" id="verifyEmailOtpBtn"
+                onclick="App.verifyEmailOTP()">Verify</button>
+            </div>
+            <span id="emailOtpStatus" style="font-size: 0.75rem;"></span>
+          </div>
+          <button class="btn btn-sm" onclick="App.chooseVerifyMethod('phone')"
+            style="color: var(--text-muted); font-size: 0.75rem; padding: 4px 0; background: none; border: none; cursor: pointer; text-decoration: underline;">
+            Switch to Phone verification instead
+          </button>
+        </div>
+
+        <!-- Phone Verification Block (hidden by default) -->
+        <div id="phoneVerifyBlock" style="display: none;">
+          <div class="form-group">
+            <label><i class="fas fa-mobile-alt" style="color: var(--primary);"></i> Phone Verification</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="tel" class="form-control" id="regPhone" placeholder="+91..." value="">
+              <button class="btn btn-secondary btn-sm" id="sendSmsOtpBtn" onclick="App.sendSMSOTP()"
+                style="white-space: nowrap;">
+                <i class="fas fa-paper-plane"></i> Send OTP
+              </button>
+            </div>
+            <small style="color: var(--text-muted); font-size: 0.75rem;">Enter with country code (e.g. +91...).</small>
+          </div>
+          <div class="form-group" id="otpGroup" style="display: none;">
+            <label id="otpLabel">Enter Verification Code</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" class="form-control" id="regOtp" placeholder="Enter code" maxlength="6">
+              <button class="btn btn-primary btn-sm" id="verifyOtpBtn" onclick="App.verifyOTP()">Verify</button>
+            </div>
+            <span id="otpStatus" style="font-size: 0.75rem;"></span>
+          </div>
+          <button class="btn btn-sm" onclick="App.chooseVerifyMethod('email')"
+            style="color: var(--text-muted); font-size: 0.75rem; padding: 4px 0; background: none; border: none; cursor: pointer; text-decoration: underline;">
+            Switch to Email verification instead
+          </button>
+        </div>
+
+        <!-- Verification Success Badge (shown after either method succeeds) -->
+        <div id="verifySuccessBadge"
+          style="display: none; text-align: center; padding: 12px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; margin-bottom: 1rem;">
+          <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.5rem;"></i>
+          <p style="color: var(--success); margin: 4px 0 0; font-weight: 600;" id="verifySuccessText">Identity Verified
+            ✓</p>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+          Choose your connection role. Transactions will be handled by the appropriate provider.
+        </p>
+
+        <div
+          style="margin-bottom: 1.5rem; padding: 1rem; border-radius: var(--radius-md); background: rgba(249, 115, 22, 0.05); border: 1px solid rgba(249, 115, 22, 0.1);">
+          <h4 style="color: var(--warning); margin-bottom: 0.5rem; font-size: 0.9rem;"><i class="fas fa-shield-alt"></i>
+            For Admin Actions</h4>
+          <button class="btn btn-secondary" onclick="connectWallet('admin')" style="width: 100%;">
+            <i class="fas fa-hammer"></i> Connect as Admin (Hardhat #0)
+          </button>
+          <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem;">Use this for creating elections
+            and approving voters. No browser extension required.</p>
+        </div>
+
+        <div
+          style="margin-bottom: 1rem; padding: 1rem; border-radius: var(--radius-md); background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.1);">
+          <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 0.9rem;"><i class="fas fa-user"></i> For
+            Voter Actions</h4>
+          <button class="btn btn-primary btn-glow" id="metamaskBtn" onclick="connectWallet('voter')"
+            style="width: 100%; padding: 16px; font-size: 1rem;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MetaMask"
+              style="width: 24px; height: 24px; margin-right: 8px;">
+            Connect MetaMask
+          </button>
+          <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem;">Voters <strong>MUST</strong> use
+            MetaMask for secure registration and voting.</p>
+        </div>
+
+        <div id="metamaskHint"
+          style="text-align: center; margin-bottom: 1rem; font-size: 0.8rem; color: var(--text-muted);"></div>
+
+        <details style="margin-top: 1rem; border-top: 1px solid var(--border-glass); padding-top: 0.5rem;">
+          <summary style="font-size: 0.75rem; color: var(--text-muted); cursor: pointer; text-align: center;">Developer
+            Fallbacks (Hardhat Voter Accounts)</summary>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 0.5rem;">
+            <button class="btn btn-secondary btn-sm" onclick="connectWithHardhat(1)" style="width:100%">Voter
+              #1</button>
+            <button class="btn btn-secondary btn-sm" onclick="connectWithHardhat(2)" style="width:100%">Voter
+              #2</button>
+            <button class="btn btn-secondary btn-sm" onclick="connectWithHardhat(3)" style="width:100%">Voter
+              #3</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader">
+      <div class="loader-cube">
+        <div class="cube-face front"></div>
+        <div class="cube-face back"></div>
+        <div class="cube-face top"></div>
+        <div class="cube-face bottom"></div>
+        <div class="cube-face left"></div>
+        <div class="cube-face right"></div>
+      </div>
+      <p class="loader-text">Loading Blockchain...</p>
+    </div>
+  </div>
+
+  <!-- Whitelist Management Modal -->
+  <div class="modal-overlay" id="whitelistModal" style="display:none;">
+    <div class="modal glass-card" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2><i class="fas fa-user-shield" style="color: var(--accent-primary)"></i> Manage Whitelist</h2>
+        <button class="modal-close" onclick="closeWhitelistModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 2rem 2rem;">
+        <div id="whitelistInfo"
+          style="margin-bottom: 1.5rem; padding: 1rem; border-radius: var(--radius-md); background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.1);">
+          <strong id="whitelistElectionTitle">Loading...</strong>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Select approved voters to
+            whitelist for this election. Only whitelisted voters can cast votes.</p>
+        </div>
+        <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="margin: 0; font-size: 1rem;"><i class="fas fa-users"></i> Approved Voters</h3>
+          <button class="btn btn-sm btn-secondary" onclick="toggleSelectAllVoters()">Select All</button>
+        </div>
+        <div id="voterWhitelistTable"
+          style="max-height: 300px; overflow-y: auto; border: 1px solid var(--border-glass); border-radius: var(--radius-md);">
+          <div class="empty-state" style="padding: 2rem;">
+            <p>Loading voters...</p>
+          </div>
+        </div>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="closeWhitelistModal()">Cancel</button>
+          <button class="btn btn-primary btn-glow" style="flex: 1;" id="saveWhitelistBtn" onclick="App.saveWhitelist()"
+            disabled>
+            <i class="fas fa-save"></i> Save Whitelist
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- reCAPTCHA container for Firebase Phone Auth (invisible) -->
+  <div id="recaptcha-container"></div>
+
+  <!-- Firebase SDK (compat mode for vanilla JS) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/blockchain.js"></script>
+  <script src="/js/faceRecognition.js"></script>
+  <script src="/js/messaging.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
